@@ -74,6 +74,8 @@ import Button from '../../components/Button.astro';
         </div>
       </div>
 
+      {/* Groups 2 and 3: one centered row on desktop (3 + 2 layout) */}
+      <div class="home-group-pair">
       {/* Group 2 — Find the clarity (single card at standard width) */}
       <div class="home-group">
         <header class="home-group__header">
@@ -104,6 +106,7 @@ import Button from '../../components/Button.astro';
             <p class="home-card__description">Nõuandev funktsioon ilma liigse aparaadita. Üks inimene. Struktureeritud igakuine väljakutse, mis testib ambitsiooni sinu plaani taga.</p>
           </Card>
         </div>
+      </div>
       </div>
     </div>
   </Section>
@@ -196,8 +199,8 @@ import Button from '../../components/Button.astro';
      Section 2 — Engagement groups
      ────────────────────────────────────────────────────────────── */
   .home-groups {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-auto-rows: 1fr; /* batch 6 fix: top-row group and the pair resolve to one equal height (the taller = the top row), so all five cards match */
     gap: var(--space-8); /* 32px between groups — tightened from 64px so the next group's verb-heading appears immediately below the previous group's cards (drop-out protection) */
   }
 
@@ -229,13 +232,71 @@ import Button from '../../components/Button.astro';
     grid-column: 1 / 2;
   }
 
+  /* Groups 2 & 3 share one centered row on desktop (3 + 2 layout).
+     Two columns at the same 1/3 width as the top row, centered as a pair.
+     Fixed-width auto-columns leave free space so justify-content: center
+     actually centers them (1fr tracks would fill the row and defeat it). */
+  .home-group-pair {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--space-6)) / 3);
+    column-gap: var(--space-6);
+    justify-content: center;
+  }
+
+  .home-group-pair .home-group__cards--single {
+    grid-template-columns: 1fr;
+  }
+
+  .home-group-pair .home-group__cards--single > :global(*) {
+    grid-column: auto;
+  }
+
+  /* The pair is stretched (as a grid item of .home-groups) to the top row's
+     height; make its cards fill that height so they match the top-row cards. */
+  .home-group-pair .home-group {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .home-group-pair .home-group__cards {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-group-pair .home-group__cards--single > :global(.card) {
+    flex: 1 1 auto;
+  }
+
   @media (max-width: 768px) {
+    /* Restore the original stacked structure so mobile is unchanged: the
+       desktop equal-height grid and pair-fill rules are all reverted here. */
+    .home-groups {
+      display: flex;
+      flex-direction: column;
+    }
     .home-group__cards--triple,
     .home-group__cards--single {
       grid-template-columns: 1fr;
     }
     .home-group__cards--single > :global(*) {
       grid-column: 1;
+    }
+    .home-group-pair {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .home-group-pair .home-group {
+      display: block;
+      height: auto;
+    }
+    .home-group-pair .home-group__cards {
+      display: grid;
+      flex: none;
+    }
+    .home-group-pair .home-group__cards--single > :global(.card) {
+      flex: none;
     }
   }
 
