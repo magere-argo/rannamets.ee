@@ -199,8 +199,8 @@ import Button from '../../components/Button.astro';
      Section 2 — Engagement groups
      ────────────────────────────────────────────────────────────── */
   .home-groups {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-auto-rows: 1fr; /* batch 6 fix: top-row group and the pair resolve to one equal height (the taller = the top row), so all five cards match */
     gap: var(--space-8); /* 32px between groups — tightened from 64px so the next group's verb-heading appears immediately below the previous group's cards (drop-out protection) */
   }
 
@@ -252,7 +252,29 @@ import Button from '../../components/Button.astro';
     grid-column: auto;
   }
 
+  /* The pair is stretched (as a grid item of .home-groups) to the top row's
+     height; make its cards fill that height so they match the top-row cards. */
+  .home-group-pair .home-group {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .home-group-pair .home-group__cards {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-group-pair .home-group__cards--single > :global(.card) {
+    flex: 1 1 auto;
+  }
+
   @media (max-width: 768px) {
+    /* Restore the original stacked structure so mobile is unchanged: the
+       desktop equal-height grid and pair-fill rules are all reverted here. */
+    .home-groups {
+      display: flex;
+      flex-direction: column;
+    }
     .home-group__cards--triple,
     .home-group__cards--single {
       grid-template-columns: 1fr;
@@ -264,6 +286,17 @@ import Button from '../../components/Button.astro';
       display: flex;
       flex-direction: column;
       gap: var(--space-8);
+    }
+    .home-group-pair .home-group {
+      display: block;
+      height: auto;
+    }
+    .home-group-pair .home-group__cards {
+      display: grid;
+      flex: none;
+    }
+    .home-group-pair .home-group__cards--single > :global(.card) {
+      flex: none;
     }
   }
 
