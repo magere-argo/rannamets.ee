@@ -3,7 +3,7 @@
  * DarkPicture — single-statement provocation. Brief §3.2.
  *
  * Used for: page heroes (homepage), centerpiece signature questions.
- * Type at display scale (64-80 desktop / 40-48 mobile), max-width 900px,
+ * Type at display scale (52 desktop / 32 mobile), max-width 900px,
  * left-aligned within the centered container per the centered-display
  * dark-band fill rule (§2.5).
  *
@@ -68,7 +68,7 @@ const hasSlot = Astro.slots.has('default');
   .dp {
     background: var(--color-navy);
     color: var(--color-on-dark);
-    padding-block: var(--section-py-picture); /* 64 → 96 px symmetric */
+    padding-block: var(--section-py-picture); /* 44 → 72 px symmetric */
     padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   }
 
@@ -109,7 +109,7 @@ const hasSlot = Astro.slots.has('default');
     margin: 0 0 var(--space-4) 0;
   }
 
-  /* Display statement — 64-80 px desktop, 40-48 px mobile */
+  /* Display statement — 52 px desktop, 32 px mobile */
   .dp__statement {
     font-family: var(--font-heading);
     font-size: var(--text-display);
