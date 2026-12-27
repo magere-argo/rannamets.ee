@@ -99,7 +99,7 @@ const isStaging = Boolean(process.env.CF_PAGES);
 
     <!--
       Motion rule #1 (§5.1): section fade-in on scroll.
-      Trigger: section's top edge enters viewport at 100px depth.
+      Trigger: section's top edge enters the viewport.
       Effect: opacity 0 → 1 + 8px translateY → 0 over 300ms.
       Centerpiece statements (motion rule #2) opt in via .js-reveal-statement.
       prefers-reduced-motion bypass handled in global.css.
@@ -128,7 +128,7 @@ const isStaging = Boolean(process.env.CF_PAGES);
               }
             });
           },
-          { rootMargin: '0px 0px -100px 0px', threshold: 0 }
+          { rootMargin: '0px', threshold: 0 }
         );
 
         targets.forEach((el) => observer.observe(el));
