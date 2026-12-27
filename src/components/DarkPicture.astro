@@ -44,7 +44,6 @@ const hasSlot = Astro.slots.has('default');
     'dp',
     `dp--align-${align}`,
     variant === 'centerpiece' && 'dp--centerpiece',
-    variant === 'centerpiece' ? 'js-reveal-statement' : 'js-reveal',
   ]}
   aria-label="Provocation"
 >
@@ -140,32 +139,5 @@ const hasSlot = Astro.slots.has('default');
 
   .dp--align-center .dp__statement {
     margin-inline: auto;
-  }
-
-  /* ----- Centerpiece reveal (motion rule #2, §5.1) ------------------ */
-  .js-reveal-statement .dp__statement {
-    opacity: 0;
-    transition: opacity var(--dur-statement) var(--ease-out);
-  }
-
-  .js-reveal-statement.is-revealed .dp__statement {
-    opacity: 1;
-  }
-
-  .js-reveal-statement .dp__statement :global(.accent) {
-    opacity: 0;
-    transition: opacity var(--dur-statement) var(--ease-out) var(--dur-accent);
-  }
-
-  .js-reveal-statement.is-revealed .dp__statement :global(.accent) {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .js-reveal-statement .dp__statement,
-    .js-reveal-statement .dp__statement :global(.accent) {
-      opacity: 1 !important;
-      transition: none !important;
-    }
   }
 </style>
