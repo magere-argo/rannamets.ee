@@ -152,3 +152,18 @@ img { max-width: 100%; height: auto; display: block; }
   text-decoration: none;
 }
 
+/* ----------------------------------------------------------------
+ * Reduced motion — brief §5.3
+ * Disable section/statement reveals; keep interaction-triggered
+ * hover transitions because they aren't movement-perceived.
+ * Sections marked .js-reveal stay at full opacity instead of fading.
+ * ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal,
+  .js-reveal-statement,
+  .js-reveal-accent {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

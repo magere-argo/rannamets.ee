@@ -49,6 +49,7 @@ const showLead    = Boolean(lead) || hasLeadSlot;
   class:list={[
     'section',
     `section--${variant}`,
+    reveal && 'js-reveal',
     className,
   ]}
 >
@@ -151,4 +152,26 @@ const showLead    = Boolean(lead) || hasLeadSlot;
   .container--lead    { max-width: var(--container-lead); }
   .container--prose   { max-width: var(--container-prose); }
   .container--display { max-width: var(--container-display); }
+
+  /* ----- Reveal-on-scroll (§5.1 motion rule #1) --------------------- */
+  .js-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity var(--dur-section) var(--ease-out),
+      transform var(--dur-section) var(--ease-out);
+  }
+
+  .js-reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 </style>
