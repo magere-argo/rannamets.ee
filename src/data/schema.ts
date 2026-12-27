@@ -7,7 +7,7 @@ const person = {
   name: 'Argo Rannamets',
   jobTitle: 'Senior Advisor to CEOs and Owners',
   description:
-    'Independent advisor to CEOs and owners since November 2025, working through his own company Magere OÜ. Former CFO of Enefit Green, Ekspress Grupp and Saku Õlletehas.',
+    'Independent advisor to CEOs and owners through his own company Magere OÜ since 2019 and full time since November 2025. Former CFO of Enefit Green, Ekspress Grupp and Saku Õlletehas.',
   url: `${SITE}/about/`,
   worksFor: { '@id': `${SITE}/#magere` },
   knowsAbout: ['Strategy', 'Strategy execution', 'Ambition', 'Culture', 'Decentralization'],
