@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { localePair } from '../data/routes';
 
 interface Props {
   title: string;
@@ -9,33 +10,31 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   lang?: string;
+  exactTitle?: boolean;  /* title already carries the name or the offering */
+  schema?: object;       /* structured data (JSON-LD) */
 }
 
 const {
   title,
-  description = 'An advisory practice that helps you focus on the right things with full confidence.',
+  description = 'Argo Rannamets helps CEOs and owners set a clear strategy and get it done.',
   ogImage = '/og-default.png',
   noindex = false,
   lang = 'en',
+  exactTitle = false,
+  schema,
 } = Astro.props;
 
 const siteName = 'Argo Rannamets';
-const fullTitle = title.startsWith(siteName) ? title : `${title} — ${siteName}`;
+const fullTitle = exactTitle || title.startsWith(siteName) ? title : `${title} — ${siteName}`;
 const site = Astro.site ?? 'https://rannamets.ee';
 const canonicalURL = new URL(Astro.url.pathname, site).toString();
 const ogImageURL = new URL(ogImage, site).toString();
-const ogLocale = lang === 'et' ? 'et_EE' : 'en_GB';
+const ogLocale = lang === 'et' ? 'et_EE' : 'en_US';
 
-/* Reciprocal hreflang pairs for the two bilingual routes. Keyed by
-   pathname so the alternates emit on all four pages without threading
-   props into the (frozen) English page files. */
-const localeAlternates: Record<string, { en: string; et: string }> = {
-  '/': { en: '/', et: '/et/' },
-  '/et/': { en: '/', et: '/et/' },
-  '/contact/': { en: '/contact/', et: '/et/contact/' },
-  '/et/contact/': { en: '/contact/', et: '/et/contact/' },
-};
-const altPair = localeAlternates[Astro.url.pathname];
+const altPair = localePair(Astro.url.pathname);
+
+/* The staging copy on Cloudflare Pages stays out of search results. */
+const isStaging = Boolean(process.env.CF_PAGES);
 ---
 
 <!doctype html>
@@ -55,7 +54,8 @@ const altPair = localeAlternates[Astro.url.pathname];
         <link rel="alternate" hreflang="x-default" href={new URL(altPair.en, site).toString()} />
       </>
     )}
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isStaging) && <meta name="robots" content="noindex" />}
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
     <!-- Favicon / brand marks -->
     <link rel="icon" href="/favicon.ico" sizes="any" />

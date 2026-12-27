@@ -39,7 +39,7 @@ const { id, class: className = '' } = Astro.props;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-8); /* 32 px between columns — within 32-48 range */
     max-width: var(--container-section);
-    margin: 0;
+    margin: var(--space-8) 0 0 0;
   }
 
   @media (min-width: 1024px) {

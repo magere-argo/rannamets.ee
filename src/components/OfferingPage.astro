@@ -1,0 +1,335 @@
+---
+/*
+ * OfferingPage — the shared structure of every offering page.
+ * Content comes from src/data/<slug>.json, generated from the approved
+ * wording matrix (Phase 2, v3.12). Values are HTML strings: <strong> for
+ * lead-ins and <span class="accent"> for copper.
+ */
+import Base from '../layouts/Base.astro';
+import Section from './Section.astro';
+import DarkPicture from './DarkPicture.astro';
+import DarkOpener from './DarkOpener.astro';
+import DarkResolve from './DarkResolve.astro';
+import ThreeColumn from './ThreeColumn.astro';
+import Pullquote from './Pullquote.astro';
+import EvidenceBand from './EvidenceBand.astro';
+import Button from './Button.astro';
+import { serviceSchema } from '../data/schema';
+
+const { page } = Astro.props as { page: any };
+const contactHref = page.lang === 'et' ? '/et/contact/' : '/contact/';
+const orderPieces = page.pieces ? page.pieces.items.slice(0, 6) : [];
+const ambitionPiece = page.pieces ? page.pieces.items[6] : null;
+const schema = serviceSchema(page, Astro.url.pathname);
+---
+
+<Base title={page.title} description={page.description} lang={page.lang} exactTitle={true} schema={schema}>
+  <DarkOpener>
+    {page.opener.map((p: string) => <p set:html={p} />)}
+  </DarkOpener>
+
+  <Section width="lead">
+    <div class="offer-head">
+      <p class="eyebrow offer-head__name" set:html={page.nameLine} />
+      <h1 class="offer-head__title">{page.h1}</h1>
+      <p class="lead offer-head__lead" set:html={page.lead} />
+    </div>
+  </Section>
+
+  <Section heading={page.stays.heading}>
+    <div class="prose">
+      {page.stays.paras.map((p: string) => <p set:html={p} />)}
+    </div>
+  </Section>
+
+  {page.pieces && (
+    <Section variant="stone">
+      <h2 class="pieces__heading" set:html={page.pieces.heading} />
+      <div class="prose">
+        <p set:html={page.pieces.intro[0]} />
+        <p class="pieces__relief" set:html={page.pieces.intro[1]} />
+      </div>
+      <ol class="pieces">
+        {orderPieces.map((it: any, i: number) => (
+          <li class="pieces__item">
+            <span class="pieces__num" aria-hidden="true">{i + 1}</span>
+            <h3 class="pieces__title">{it.title}</h3>
+            <p class="pieces__question" set:html={it.question} />
+            <p class="pieces__result" set:html={it.result} />
+          </li>
+        ))}
+      </ol>
+      <div class="pieces__item pieces__item--ambition">
+        <h3 class="pieces__title">{ambitionPiece.title}</h3>
+        <p class="pieces__question" set:html={ambitionPiece.question} />
+        <p class="pieces__result" set:html={ambitionPiece.result} />
+      </div>
+      <p class="pieces__closing" set:html={page.pieces.closing} />
+    </Section>
+  )}
+
+  <DarkPicture
+    variant="centerpiece"
+    eyebrow={page.question.label ?? undefined}
+    setup={page.question.setup ?? undefined}
+    question={page.question.text}
+  />
+
+  <Section heading={page.how.heading} lead={page.how.intro}>
+    <ol class="method-list">
+      {page.how.steps.map((s: string, i: number) => (
+        <li class="method-list__item">
+          <span class="method-list__num" aria-hidden="true">{i + 1}.</span>
+          <p class="method-list__content" set:html={s} />
+        </li>
+      ))}
+    </ol>
+    {page.how.closing && <p class="method-outro prose" set:html={page.how.closing} />}
+
+    <h3 class="subsection-h3">{page.how.formatHeading}</h3>
+    {page.how.headline && <p class="format-headline" set:html={page.how.headline} />}
+    <ul class="format-list">
+      {page.how.format.map((f: string) => <li class="format-list__item" set:html={f} />)}
+    </ul>
+
+    <h3 class="subsection-h3">{page.how.endHeading}</h3>
+    <div class="stone-callout"><p set:html={page.how.endText} /></div>
+  </Section>
+
+  <div class="pullquote-zone">
+    <Pullquote quote={page.quote.text} attribution={page.quote.by} />
+  </div>
+
+  <Section heading={page.fit.heading}>
+    <div class="prose">
+      {page.fit.paras.map((p: string) => <p set:html={p} />)}
+    </div>
+  </Section>
+
+  <Section variant="stone" heading={page.why.heading}>
+    <ThreeColumn>
+      {page.why.blocks.map((b: any) => (
+        <div class="three-col__item">
+          <h3 set:html={b.title} />
+          <p set:html={b.text} />
+        </div>
+      ))}
+    </ThreeColumn>
+  </Section>
+
+  <EvidenceBand page={page.slug} />
+
+  {page.closing.single
+    ? <DarkPicture align="center" question={page.closing.single} />
+    : <DarkResolve line1={page.closing.line1} line2={page.closing.line2} />}
+
+  <Section heading={page.next.heading} lead={page.next.intro}>
+    <div class="cta-action">
+      <Button href={contactHref} arrow={true}>{page.next.button}</Button>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  /* Name line, main heading and summary under the dark opener */
+  .offer-head { text-align: center; }
+
+  .offer-head__name {
+    margin: 0 0 var(--space-3) 0;
+    color: var(--color-slate-600);
+  }
+  .offer-head__name :global(strong) {
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  .offer-head__title {
+    font-size: var(--text-h2);
+    line-height: var(--lh-h2);
+    margin: 0 0 var(--space-6) 0;
+    text-wrap: balance;
+  }
+
+  .offer-head__lead {
+    margin: 0 auto;
+    text-wrap: pretty;
+  }
+
+  /* The pieces (Ambition & Order): six pieces of order, ambition apart */
+  .pieces__heading { margin: 0 0 var(--space-4) 0; }
+
+  .pieces__relief {
+    font-family: var(--font-heading);
+    font-size: var(--text-lead);
+    line-height: var(--lh-h3);
+    font-weight: var(--weight-semibold);
+  }
+
+  .pieces {
+    list-style: none;
+    margin: var(--space-12) 0 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .pieces__item {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--space-6);
+    background: var(--color-bg);
+    border-top: var(--rule-thick) solid var(--color-copper);
+  }
+
+  .pieces__num {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    line-height: 1;
+    font-weight: var(--weight-semibold);
+    color: var(--color-copper);
+    margin-bottom: var(--space-3);
+  }
+
+  .pieces__title {
+    font-size: var(--text-h3);
+    line-height: var(--lh-h3);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .pieces__question {
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .pieces__result {
+    margin: auto 0 0 0;
+    padding-top: var(--space-4);
+    border-top: var(--hairline) solid var(--color-border);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    font-weight: var(--weight-semibold);
+    color: var(--color-slate-900);
+  }
+
+  .pieces__item--ambition {
+    margin-top: var(--space-6);
+    padding: var(--space-8);
+    background: var(--color-navy);
+  }
+  .pieces__item--ambition .pieces__title,
+  .pieces__item--ambition .pieces__result { color: var(--color-on-dark); }
+  .pieces__item--ambition .pieces__question { color: var(--color-on-dark-muted); }
+  .pieces__item--ambition .pieces__result {
+    border-top-color: color-mix(in srgb, var(--color-on-dark) 25%, transparent);
+  }
+
+  .pieces__closing {
+    margin: var(--space-8) 0 0 0;
+    max-width: var(--container-prose);
+    font-size: var(--text-lead);
+    line-height: var(--lh-lead);
+  }
+
+  @media (max-width: 1023px) {
+    .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 768px) {
+    .pieces { grid-template-columns: 1fr; }
+    .pieces__item--ambition { padding: var(--space-6); }
+  }
+
+  /* Numbered steps */
+  .method-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-8) 0 0 0;
+  }
+  .method-list__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+    margin-bottom: var(--space-6);
+  }
+  .method-list__item:last-child { margin-bottom: 0; }
+  .method-list__num {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 0.8vw + 1.4rem, 2rem);
+    font-weight: var(--weight-semibold);
+    color: var(--color-copper);
+    line-height: 1;
+  }
+  .method-list__content {
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-slate-600);
+    margin: 0;
+  }
+  .method-outro { margin-top: var(--space-8); }
+
+  .subsection-h3 {
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-h3);
+    line-height: var(--lh-h3);
+    font-weight: var(--weight-semibold);
+    color: var(--color-slate-900);
+  }
+
+  .format-headline {
+    font-family: var(--font-heading);
+    font-size: var(--text-lead);
+    line-height: var(--lh-h3);
+    font-weight: var(--weight-medium);
+    color: var(--color-slate-900);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .format-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .format-list__item {
+    position: relative;
+    padding-left: var(--space-6);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-slate-600);
+  }
+  .format-list__item:last-child { margin-bottom: 0; }
+  .format-list__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    background: var(--color-copper);
+  }
+
+  .stone-callout {
+    background: var(--color-bg-raised);
+    padding: var(--space-6) var(--space-8);
+    border-radius: 2px;
+  }
+  .stone-callout :global(p) {
+    margin: 0;
+    color: var(--color-slate-600);
+  }
+
+  /* Cancels the neighbouring section padding so the quote keeps its own margin */
+  .pullquote-zone {
+    max-width: var(--container-page);
+    margin-inline: auto;
+    margin-top: calc(-1 * var(--section-py));
+    margin-bottom: calc(-1 * var(--section-py));
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .cta-action { margin-top: var(--space-8); }
+</style>

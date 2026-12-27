@@ -1,0 +1,136 @@
+{
+  "slug": "ambitsioon-ja-kord",
+  "lang": "et",
+  "title": "Ambitsioon ja kord, roll tegevjuhi kõrval — Argo Rannamets",
+  "description": "Keegi tegevjuhi ümber ei küsi, kas sihid on piisavalt kõrged. Argo Rannamets küsib seda iga kuu ja aitab juhtkonnal ettevõtte korda seada.",
+  "nameLine": "<span class=\"accent\">Ambitsioon ja kord</span> · igakuine roll tegevjuhi kõrval",
+  "h1": "Sõltumatu nõustaja, kes töötab tegevjuhi heaks",
+  "opener": [
+    "Oled näinud, kuidas teised ehitavad endale nõukogusid ja nõukodasid, mis on algselt loodud korraliku väljakutsena, kuid kujunevad peatselt rutiiniks ja edasi <span class=\"accent\">lihtsalt ajatäiteks</span>. Sa soovid ikkagi seda, mida üks hea nõukoda annab, aga <span class=\"accent\">ühelt inimeselt ja iga kuu</span>, ilma aparaadita.",
+    "Praegu <span class=\"accent\">ei esita keegi sinu ümber küsimusi</span>, mis teeksid järgmised aastad paremaks."
+  ],
+  "lead": "Iga kuu saab korda üks tükk ettevõttest koos inimestega, kes seda edaspidi juhivad. Ambitsioon tõstetakse nii kõrgele, kui kord seda kanda suudab. Kui mõlemad on paigas, <span class=\"accent\">tegutsevad inimesed tegevjuhti ootamata</span>. Tõuseb kõigi töötajate enesekindlus.",
+  "stays": {
+    "heading": "Mis ettevõttes muutub",
+    "paras": [
+      "<strong>Ettevõtte iga osa eest vastutab <span class=\"accent\">üks inimene</span>.</strong> Ka kultuuri igal osal on omanik. Igal rollil on profiil, nii et inimesed teavad, mida neilt oodatakse ja mille kallal edasi töötada.",
+      "<strong>Enamik otsuseid ei jõua enam tegevjuhi lauale.</strong> Inimesed alustavad asju küsimata. Vähesed ja kõige olulisemad projektid saavad rahastuse ja töötajate tähelepanu ning tegevjuhil on aega juhendada.",
+      "<strong>Tiimid seavad eesmärgid kõrgemale, kui tegevjuht oleks julgenud küsida.</strong> Nad teavad ka, kuidas neid mõõta. Ja tegevjuhi kõrval on alati keegi väljastpoolt ettevõtet, kes küsib, kas latt on piisavalt kõrgel."
+    ]
+  },
+  "pieces": {
+    "heading": "Asjad liiguvad nii, nagu <span class=\"accent\">kogu aeg on liikunud</span>",
+    "intro": [
+      "Ja nii juba aastaid. Ettevõte on sellest hoolimata kasvanud ja keegi ei pööra sellisele kulgemisele enam tähelepanu. Sa aimad, et on paremaid viise, aga seestpoolt on seda raske näha. Muutmine tundub riskantsem kui samamoodi jätkamine. Äkki läheb hullemaks? Mis saab, kui hakkad muutma ja kontroll läheb käest? Nii jääbki kõik, nagu oli.",
+      "<span class=\"accent\">Korra loomine on kõige aluseks, tükk tüki haaval.</span>"
+    ],
+    "items": [
+      {
+        "title": "Rollid, õigused ja vastutus",
+        "question": "Oled sa kindel, et igal sinu ettevõtte osal on üks vastutaja? Millistel on mitu ja millistel mitte ühtegi?",
+        "result": "Ettevõtte iga osa eest vastutab üks inimene ja augud on likvideeritud."
+      },
+      {
+        "title": "Kultuuri disain",
+        "question": "Kes sinu ettevõttes vastutab selle eest, mida inimesed pühapäeva õhtul esmaspäeva hommiku peale mõeldes tunnevad? Milliste kultuuri osade eest ei hoolitse keegi?",
+        "result": "Ettevõtte kultuuri igal osal on omanik ja sul on selge ülevaade, kuidas sellega läheb."
+      },
+      {
+        "title": "Arendusprojektid",
+        "question": "Kes otsustab, millised arendusprojektid on fookuses ja millised mitte? Millistest neist sõltuvad sinu viie aasta tulemused kõige enam ja kas need on käima lükatud?",
+        "result": "Tegevjuht näeb kõiki projekte ühel lehel. Need vähesed, mis on kõige olulisemad, võetakse fookusesse ja saavad rahastuse."
+      },
+      {
+        "title": "Otsustamise põhimõtted",
+        "question": "Kui palju sel aastal juhatuseni jõudnud otsustest oleks saanud teha ühe astme võrra allpool? Kui inimesed tulevad tippjuhtkonda kooskõlastust küsima, siis millist väärtust see kooskõlastus lisab?",
+        "result": "Enamik otsuseid ei jõua enam tegevjuhi lauale. Need, mis endiselt jõuavad, on kõige olulisemad."
+      },
+      {
+        "title": "Detsentraliseerimine ja vabadus",
+        "question": "Mis pannakse pausile, kui tegevjuht on ära? Kas see on kompliment või võimupõhise organisatsiooni tunnus?",
+        "result": "Inimesed alustavad asju küsimata. Tegevjuhi aeg liigub heakskiitmiselt juhendamisele ja suurele pildile."
+      },
+      {
+        "title": "Rolli profiil",
+        "question": "Kes sinu ettevõttes areneb ja kasvab ning kes on mandumise kursil?",
+        "result": "Igal rollil on profiil. Iga inimene teab, kus ta parasjagu paikneb ja iga puuduse jaoks on isiklik arenguplaan."
+      },
+      {
+        "title": "Ambitsiooni tõstmine, tiimides ja 1:1",
+        "question": "Sinu tiim nimetab aastat edukaks. Mille suhtes? Kui kolleeg seab endale eesmärgi, kas keegi tema ümber ütleb, et sellest ei piisa?",
+        "result": "Tiimid seavad eesmärgid kõrgemale, kui tegevjuht oleks julgenud küsida, ja teavad, kuidas neid mõõta."
+      }
+    ],
+    "closing": "Enamik tegevjuhte tunneb ära rohkem kui ühe. Alustame sellest, kus kõige rohkem valutab ja ülejäänud sealt edasi. Üks tükk kuus."
+  },
+  "question": {
+    "label": "Argo järjepidev küsimus",
+    "setup": "Skaalal 1–10:",
+    "text": "Kuidas sa <span class=\"accent\">tead</span>, et sinu 10 on tõesti 10?"
+  },
+  "how": {
+    "heading": "Kuidas ambitsioon proovile pannakse",
+    "intro": "Ambitsioon käib iga kord läbi samad neli sammu, olenemata ettevõttest või valdkonnast.",
+    "steps": [
+      "<strong>Hinda.</strong> Juhtkond annab olukorrale numbri <span class=\"accent\">1–10</span>. Hinnata võib vastutust, strateegilist prioriteeti või võimekust.",
+      "<strong>Ütle, mis on puudu.</strong> Mis peaks olema teisiti, et see oleks 10?",
+      "<strong>Pane 10 proovile.</strong> Kuidas sa tead, et see on tõesti 10? Mis veenaks sind vastupidises?",
+      "<strong>Vaata kaugemale.</strong> Argo küsib selle kohta, millele tiim ei ole veel mõelnud, ja tõstab ambitsiooni sealt edasi, kus enam mugav ei ole."
+    ],
+    "closing": "Lõpuks on juhtkonnal kõrgem ambitsioon, mille ta on ise seadnud. Inimesed tulevad hiljem tagasi ja tänavad.",
+    "formatHeading": "Mida see nõuab",
+    "headline": "Üks tükk ettevõttest ja umbes <span class=\"accent\">4 tundi</span> kuus",
+    "format": [
+      "Üks kuni kolm ettevalmistatud kohtumist kuus selle tüki kohta",
+      "Vahepealse töö teeb sinu tiim ja Argo on kättesaadav ka kohtumiste vahel",
+      "Alates ühest kvartalist ja edasi kuu kaupa",
+      "Fikseeritud tasu ja fikseeritud maht, tunnitasu puudub",
+      "Osalevad tegevjuht, juhatus ja põhilised tiimid"
+    ],
+    "endHeading": "Kes töö ära teeb",
+    "endText": "Iga tüki ehitavad üles inimesed, kes seda edaspidi juhivad. Argo töötab kogu juhtkonna ja järgmise taseme juhtidega. Ta valmistab kohtumised ette, juhib neid ja paneb proovile selle, mida inimesed lauale toovad. Strateegia, memod ja müügiprognoosi ülevaatus jäävad sinu ja su tiimi teha."
+  },
+  "quote": {
+    "text": "Juhatustes, kus olen olnud, nägin ikka ja jälle sama asja. Juhid leppisid väiksema tulemusega, kuigi oleksid võinud küsida, <span class=\"accent\">kuidas sama ajaga rohkem saavutada</span>. Selles rollis hoolitsen ma selle eest, et keegi seda küsiks.",
+    "by": "Argo Rannamets"
+  },
+  "fit": {
+    "heading": "Kellele see sobib",
+    "paras": [
+      "Kõige olulisemaid otsuseid testid ainult omaette. Nõukogu vaatab üle, tiim viib ellu ja mõtlemine nende vahel jääb sinu teha. Just sellest sõltub, kas ettevõte on <span class=\"accent\">kolme</span> aasta pärast edukas, olgu sa selle asutaja, omanik või omanike palgatud juht.",
+      "Oled mõelnud nõustajale, kelle töö on esitada raskeid küsimusi, muu hulgas neid, mida inimesed sinu ümber väldivad. Soovid, et ta töötaks kogu juhtkonnaga, aitaks neil ettevõtte korda seada ja raporteeriks tegevjuhile. Nii jääb tegevjuhile alati ülevaade strateegia rakendamisest."
+    ]
+  },
+  "why": {
+    "heading": "Miks Argo",
+    "blocks": [
+      {
+        "title": "Näinud sadat ettevõtet seestpoolt",
+        "text": "Argo on osalenud enam kui <span class=\"accent\">100</span> ettevõtte juhtimises <span class=\"accent\">8</span> riigis ja kuues erinevas rollis. Kui ette tuleb midagi ebatavalist, on ta seda tavaliselt kuskil veidi teisel kujul juba näinud. Ta on need tükid ise üles ehitanud nii seest- kui ka väljastpoolt ja olnud strateegilise juhtimise lektor TalTechi eMBA-s."
+      },
+      {
+        "title": "Numbrid ja inimesed",
+        "text": "Kui laual on raske otsus, lähtub enamik nõukogu liikmeid kas numbritest või inimestest. Argo vaatab mõlemat. Ta on olnud <span class=\"accent\">kolme</span> Balti börsiettevõtte CFO ja õppinud üle <span class=\"accent\">15</span> aasta rakenduspsühholoogiat. Kui ta räägib kultuurist kui süsteemist, võtavad seda tõsiselt nii CFO kui ka nõukogu esimees."
+      },
+      {
+        "title": "Ta töötab tegevjuhi heaks",
+        "text": "Argol on olnud umbes <span class=\"accent\">20</span> nõukogu rolli, kuhu omanikud ta määrasid ja kus ta oli omanike teenistuses. Siin kutsub teda tegevjuht ja ta töötab tegevjuhi heaks. Tal ei ole hääleõigust ega osalust, mida kaitsta, nii et ta saab küsida seda, mida teised sinu ümber küsida ei saa. Otsused jäävad tegevjuhile ja juhatusele."
+      }
+    ]
+  },
+  "closing": {
+    "line1": "Argo küsib, kas sihid piisavalt kõrgele",
+    "line2": "ja aitab su tiimil luua korra, millega sinna jõuda.",
+    "single": null
+  },
+  "next": {
+    "heading": "Tahad pikemalt rääkida?",
+    "intro": "Vaatame üle tükid, mis ära tundsid, ja valime, millest alustada.",
+    "button": "Võta ühendust"
+  },
+  "service": {
+    "name": "Ambitsioon ja kord",
+    "alternateName": "Ambition & Order",
+    "serviceType": "tegevjuhi sõltumatu nõustaja"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "lang": "en",
+  "title": "Strategy execution for CEOs and owners — Argo Rannamets",
+  "description": "Argo Rannamets helps CEOs and owners set a clear strategy and get it done. He is a 3x CFO of Baltic listed companies and knows applied psychology.",
+  "question": "Are you spending your energy on doing things right or on <span class=\"accent\">the right things</span> that really matter?",
+  "name": "ARGO RANNAMETS",
+  "role": "Senior Advisor to CEOs and Owners",
+  "areas": "Strategy · Execution · Ambition · Culture · Decentralization",
+  "heading": "Five ways to work on strategy and execution",
+  "present": "Argo works on the strategy, the execution and the people at the same time. He has been CFO in <span class=\"accent\">three</span> Baltic listed companies, has studied applied psychology for more than 15 years and has been involved in the management of more than <span class=\"accent\">100</span> companies in <span class=\"accent\">8</span> countries.",
+  "groups": [
+    {
+      "label": "Install a system",
+      "cards": [
+        {
+          "href": "/right-things-nailed/",
+          "question": "When every deal comes down to price, why should your customers choose you over the alternative?",
+          "name": "Right Things Nailed",
+          "descriptor": "14 weeks · one company",
+          "description": "Ten weeks bring a clear strategy and clarity in the organization. In the last four the weekly rhythm starts. Then the advisor leaves and the team keeps it running."
+        },
+        {
+          "href": "/execution-playbook/",
+          "question": "Can you name what actually moved this week or only how busy everyone was?",
+          "name": "Execution Playbook",
+          "descriptor": "4 weeks · strategy already clear",
+          "description": "In four weeks the team gets a weekly operating rhythm, an early warning when a goal is in trouble and one name next to every priority. Then the advisor leaves and the team runs it alone."
+        },
+        {
+          "href": "/right-things-nailed-across-holdings/",
+          "question": "Want to nail the right things once, across your holdings, or wait for results that may never come?",
+          "name": "Right Things Nailed Across Holdings",
+          "descriptor": "14 weeks · start with one",
+          "description": "It starts in one of your companies. Once you've seen it work, the same system goes into the others and each leadership team builds it for its own company."
+        }
+      ]
+    },
+    {
+      "label": "Get a clear picture",
+      "cards": [
+        {
+          "href": "/coaching-mentoring/",
+          "question": "Where do you take the hardest moment of the week, the one you carry alone?",
+          "name": "Coaching &amp; Mentoring",
+          "descriptor": "one-to-one · CEOs and senior executives",
+          "description": "Coaching and mentoring for CEOs and senior executives. Argo asks first and shares his own experience when it helps. He keeps asking until the picture is clear to you."
+        }
+      ]
+    },
+    {
+      "label": "Raise the ambition",
+      "cards": [
+        {
+          "href": "/ambition-and-order/",
+          "question": "On a scale of 1 to 10: how do you know your 10 is really a 10?",
+          "name": "Ambition &amp; Order",
+          "descriptor": "a monthly role next to the CEO · about 4 hours a month",
+          "description": "Every month one piece of the company gets put in order. The ambition goes up as far as that order can carry it."
+        }
+      ]
+    }
+  ],
+  "closing": {
+    "line1": "Operator, not observer.",
+    "line2": "Installer, not trainer."
+  },
+  "next": {
+    "text": "Pick where to start or get in touch and let's find the right starting point together.",
+    "button1": "See the engagements",
+    "button2": "Get in touch"
+  },
+  "more": "Read more"
+}

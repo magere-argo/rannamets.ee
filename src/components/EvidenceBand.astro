@@ -1,68 +1,42 @@
 ---
 /*
- * EvidenceBand — structural slot for post-launch logos + testimonials.
- * Brief §3.12.
+ * EvidenceBand — customer feedback and logos.
  *
- * At launch: renders nothing visible. Takes no vertical space.
- * Post-launch: populated with logo strip + one rotating testimonial.
- *
- * Usage:
- *   <EvidenceBand placeholder />                            launch state
- *   <EvidenceBand testimonials={...} logos={...} />         post-launch
- *
- * For now, only the placeholder mode is implemented. An HTML
- * comment + invisible aria-hidden element marks the reservation
- * point in the DOM for grep-ability without affecting layout.
+ * All feedback lives in one pool, src/data/testimonials.json:
+ *   { "quote": "…", "author": "…", "role": "…", "org": "…", "pages": ["right-things-nailed"] }
+ * role, org and pages are optional. Every page shows up to three quotes from
+ * the pool, and those that name the page in "pages" come first.
+ * With an empty pool the band takes no space on the page.
  */
+import pool from '../data/testimonials.json';
 
-interface Logo {
-  src: string;
-  alt: string;
-}
+interface Logo { src: string; alt: string }
+interface Testimonial { quote: string; author: string; role?: string; org?: string; pages?: string[] }
+interface Props { page?: string; logos?: Logo[]; testimonials?: Testimonial[]; max?: number }
 
-interface Testimonial {
-  quote: string;
-  author?: string;
-  org?: string;
-}
-
-interface Props {
-  placeholder?: boolean;
-  logos?: Logo[];
-  testimonials?: Testimonial[];
-  id?: string;
-}
-
-const { placeholder = true, logos = [], testimonials = [], id } = Astro.props;
-
-const renderPlaceholder =
-  placeholder || (logos.length === 0 && testimonials.length === 0);
+const { page = '', logos = [], testimonials = pool as Testimonial[], max = 3 } = Astro.props;
+const own = (t: Testimonial) => (t.pages?.includes(page) ? 0 : 1);
+const shown = [...testimonials].sort((a, b) => own(a) - own(b)).slice(0, max);
+const isEmpty = logos.length === 0 && shown.length === 0;
 ---
 
-{renderPlaceholder ? (
-  <!-- EvidenceBand: placeholder reserved per brief §3.12 -->
-  <div id={id} class="evidence-band evidence-band--placeholder" aria-hidden="true" data-evidence-placeholder></div>
+{isEmpty ? (
+  <div class="evidence-band evidence-band--placeholder" aria-hidden="true" data-evidence-placeholder></div>
 ) : (
-  <section id={id} class="evidence-band" aria-label="Evidence">
+  <section class="evidence-band" aria-label="Customer feedback">
     {logos.length > 0 && (
       <ul class="evidence-band__logos">
         {logos.map((logo) => (
-          <li class="evidence-band__logo">
-            <img src={logo.src} alt={logo.alt} loading="lazy" />
-          </li>
+          <li class="evidence-band__logo"><img src={logo.src} alt={logo.alt} loading="lazy" /></li>
         ))}
       </ul>
     )}
-    {testimonials.length > 0 && (
-      <div class="evidence-band__testimonial">
-        {testimonials.slice(0, 1).map((t) => (
-          <figure>
+    {shown.length > 0 && (
+      <div class="evidence-band__testimonials">
+        {shown.map((t) => (
+          <figure class="evidence-band__testimonial">
             <blockquote><p>{t.quote}</p></blockquote>
-            {(t.author || t.org) && (
-              <figcaption>
-                {t.author}{t.author && t.org ? ' — ' : ''}{t.org}
-              </figcaption>
-            )}
+            <figcaption>{[t.author, t.role, t.org].filter(Boolean).join(', ')}</figcaption>
           </figure>
         ))}
       </div>
@@ -104,17 +78,24 @@ const renderPlaceholder =
     opacity: 0.7;
   }
 
+  .evidence-band__testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-8);
+  }
+
   .evidence-band__testimonial {
-    max-width: var(--container-quote);
-    margin: 0 auto;
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: var(--rule-thick) solid var(--color-copper);
   }
 
   .evidence-band__testimonial blockquote {
     margin: 0;
     font-family: var(--font-body);
     font-style: italic;
-    font-size: var(--text-lead);
-    line-height: var(--lh-lead);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
     color: var(--color-slate-600);
   }
 

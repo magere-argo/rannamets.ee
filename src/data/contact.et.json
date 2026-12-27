@@ -1,0 +1,16 @@
+{
+  "lang": "et",
+  "title": "Kontakt — Argo Rannamets, ärinõustaja",
+  "description": "Kirjuta või helista Argo Rannametsale. E-post argo@rannamets.ee, telefon +372 511 0241.",
+  "label": "Tahad pikemalt rääkida?",
+  "text": "Kirjuta paari sõnaga, mis seis ettevõttes praegu on. Saame teada, kas mõni viiest koostöövormist sobib või on rohkem abi millestki muust.",
+  "email": "Või kirjuta otse:",
+  "phone": "Või helista:",
+  "labels": [
+    "Nimi",
+    "E-post",
+    "Sõnum",
+    "Saada"
+  ],
+  "notice": "Vormi andmeid töötleb Formspree. Täpsemalt vaata meie Privacy Policy."
+}

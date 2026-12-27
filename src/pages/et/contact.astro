@@ -2,24 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import Button from '../../components/Button.astro';
+import page from '../../data/contact.et.json';
 ---
 
-<Base
-  lang="et"
-  title="Kontakt"
-  description="Tööjutt, mitte müügikõne. Jaga oma hetkeseisu ja vaatame, kas mõni koostöövorm sobib või kas vestlus ise oligi see, mida vaja oli."
->
-  {/* Non-visible H1 for SEO/accessibility — consistent with the
-      other pages where the visible top of page is carried by the
-      eyebrow + lead rather than a heading. */}
-  <h1 class="visually-hidden">Kontakt</h1>
-
-  <Section eyebrow="Alusta vestlust">
+<Base lang="et" title={page.title} description={page.description} exactTitle={true}>
+  <Section>
+    <span class="eyebrow-rule" aria-hidden="true"></span>
+    <h1 class="eyebrow contact-label">{page.label}</h1>
     <div class="prose">
-      <p class="lead">
-        Tööjutt, mitte müügikõne. Jaga oma hetkeseisu ja vaatame, kas mõni
-        koostöövorm sobib või kas vestlus ise oligi see, mida vaja oli.
-      </p>
+      <p class="lead" set:html={page.text} />
 
       <p class="contact-direct">
         Või kirjuta otse: <a href="mailto:argo@rannamets.ee" class="contact-link">argo@rannamets.ee</a>
@@ -62,17 +53,10 @@ import Button from '../../components/Button.astro';
 </Base>
 
 <style>
-  /* Visually-hidden utility — WCAG pattern. */
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  /* Main heading, shown as the copper label above the text */
+  .contact-label {
+    color: var(--color-copper);
+    margin: 0 0 var(--space-4) 0;
   }
 
   /* Direct-contact lines (email + phone) stacked tightly after the lead. */
