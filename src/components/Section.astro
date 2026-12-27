@@ -88,8 +88,11 @@ const showLead    = Boolean(lead) || hasLeadSlot;
 <style>
   /* ----- Surface variants ------------------------------------------- */
   .section {
-    padding-block: var(--section-py); /* 64-96px — generous between sections */
+    padding-block: var(--section-py); /* 40-56px */
   }
+
+  /* Two light sections in a row share one gap, so it isn't counted twice */
+  .section--light + .section--light { padding-top: var(--space-4); }
 
   .section--light { background: var(--color-bg);        color: var(--color-text); }
   .section--stone { background: var(--color-bg-raised); color: var(--color-text); }
@@ -129,6 +132,7 @@ const showLead    = Boolean(lead) || hasLeadSlot;
   }
 
   .section__inner > :global(h2) {
+    text-wrap: balance;
     margin-top: 0;
     margin-bottom: var(--space-4);  /* 16-24px to lead/body */
   }

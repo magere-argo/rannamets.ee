@@ -1,0 +1,73 @@
+{
+  "lang": "et",
+  "title": "Ärinõustamine tegevjuhtidele ja omanikele — Argo Rannamets",
+  "description": "Argo Rannamets aitab tegevjuhtidel ja omanikel strateegia paika panna ja ellu viia. Ta on olnud 3 börsiettevõtte CFO ja tunneb rakenduspsühholoogiat.",
+  "question": "Kas kulutad kogu energia, et teha asju õigesti või teed <span class=\"accent\">õigeid asju</span>, mis on tegelikult olulised?",
+  "name": "ARGO RANNAMETS",
+  "role": "Tegevjuhtide ja omanike nõustaja",
+  "areas": "Strateegia · Elluviimine · Ambitsioon · Kultuur · Detsentraliseerimine",
+  "heading": "Viis võimalust strateegia ja selle elluviimisega tegelemiseks",
+  "present": "Argo tegeleb korraga strateegia, selle elluviimise ja inimestega. Ta on olnud <span class=\"accent\">kolme</span> Balti börsiettevõtte CFO, õppinud üle 15 aasta rakenduspsühholoogiat ja osalenud enam kui <span class=\"accent\">100</span> ettevõtte juhtimises <span class=\"accent\">8</span> riigis.",
+  "groups": [
+    {
+      "label": "Juuruta süsteem",
+      "cards": [
+        {
+          "href": "/right-things-nailed/",
+          "question": "Kui iga tehing taandub hinnale, miks peaksid kliendid valima sinu, mitte sinu konkurendi?",
+          "name": "Right Things Nailed (Õiged asjad tehtud)",
+          "descriptor": "14 nädalat · üks ettevõte",
+          "description": "Kümme nädalat loovad selge strateegia ja selguse kogu organisatsioonis. Viimasel neljal läheb käima iganädalane rütm. Siis nõustaja lahkub ja meeskond hoiab selle töös."
+        },
+        {
+          "href": "/execution-playbook/",
+          "question": "Kas oskad öelda, mis sel nädalal reaalselt edasi liikus või ainult seda, kui hõivatud kõik olid?",
+          "name": "Execution Playbook",
+          "descriptor": "4 nädalat · strateegia on juba selge",
+          "description": "Nelja nädalaga saab meeskond juhtimissüsteemi, mis annab varakult märku, kui mõni eesmärk on ohus. Igal prioriteedil on üks vastutaja. Siis nõustaja lahkub ja süsteem töötab edasi iseseisvalt."
+        },
+        {
+          "href": "/right-things-nailed-across-holdings/",
+          "question": "Kas soovid õiged asjad korraga paika saada kõigis oma ettevõtetes või ootad tulemusi, mida ei pruugi kunagi tulla?",
+          "name": "Right Things Nailed Across Holdings (Õiged asjad tehtud kogu portfellis)",
+          "descriptor": "14 nädalat · alusta ühest",
+          "description": "Alustad ühest ettevõttest. Kui oled näinud, et süsteem töötab, võtavad selle kasutusele ka teised ja iga juhtkond ehitab selle oma ettevõttes ise."
+        }
+      ]
+    },
+    {
+      "label": "Saa selge pilt",
+      "cards": [
+        {
+          "href": "/coaching-mentoring/",
+          "question": "Kes sind aitab nädala kõige raskemate teemade osas? Nendega seoses, mida tavaliselt vaid iseendaga kannad?",
+          "name": "Coaching &amp; Mentoring",
+          "descriptor": "üks ühele · tegevjuhid ja tippjuhid",
+          "description": "Coaching ja mentorlus tegevjuhtidele ja tippjuhtidele. Argo küsib enne ja jagab oma kogemust siis, kui sellest on abi. Ta küsib seni, kuni pilt on sulle selge."
+        }
+      ]
+    },
+    {
+      "label": "Tõsta ambitsiooni",
+      "cards": [
+        {
+          "href": "/et/ambitsioon-ja-kord/",
+          "question": "Skaalal 1–10: kuidas sa tead, et sinu 10 on tõesti 10?",
+          "name": "Ambition &amp; Order (Ambitsioon ja kord)",
+          "descriptor": "igakuine roll tegevjuhi kõrval · umbes 4 tundi kuus",
+          "description": "Igal kuul saab korda üks tükk ettevõttest. Ambitsioon tõstetakse nii kõrgele, kui kord seda kanda suudab."
+        }
+      ]
+    }
+  ],
+  "closing": {
+    "line1": "Operator, not observer.",
+    "line2": "Installer, not trainer."
+  },
+  "next": {
+    "text": "Vali, kust alustada või anna märku ja leiame koos õige alguspunkti.",
+    "button1": "Vaata koostöövõimalusi",
+    "button2": "Võta ühendust"
+  },
+  "more": "Loe edasi"
+}

@@ -1,44 +1,53 @@
 ---
+import { localePair as findPair } from '../data/routes';
+
 interface NavItem {
   label: string;
   href: string;
 }
 
-const engagements: NavItem[] = [
-  { label: 'RTN Across Holdings', href: '/right-things-nailed-across-holdings/' },
-  { label: 'Execution Playbook', href: '/execution-playbook/' },
-  { label: 'Coaching & Mentoring', href: '/coaching-mentoring/' },
-  { label: 'Advisory Board Seat', href: '/advisory-board-seat/' },
-];
-
 const currentPath = Astro.url.pathname;
-const engagementPaths = engagements.map((item) => item.href);
-const isEngagementActive = engagementPaths.includes(currentPath);
+const isEstonian = currentPath.startsWith('/et/');
+
+/* Estonian pages exist for Home, About, Ambition & Order and Contact.
+   The other offerings are in English and are linked from both menus. */
+const t = isEstonian
+  ? {
+      home: '/et/',
+      about: { label: 'Argost', href: '/et/argost/' },
+      contact: { label: 'Kontakt', href: '/et/contact/' },
+      other: 'Teised koostöövormid',
+      all: 'Koostöövormid',
+    }
+  : {
+      home: '/',
+      about: { label: 'About', href: '/about/' },
+      contact: { label: 'Contact', href: '/contact/' },
+      other: 'Other engagements',
+      all: 'Engagements',
+    };
+
+const engagements: NavItem[] = [
+  { label: 'Execution Playbook', href: '/execution-playbook/' },
+  { label: 'Right Things Nailed Across Holdings', href: '/right-things-nailed-across-holdings/' },
+  { label: 'Coaching & Mentoring', href: '/coaching-mentoring/' },
+  isEstonian
+    ? { label: 'Ambitsioon ja kord', href: '/et/ambitsioon-ja-kord/' }
+    : { label: 'Ambition & Order', href: '/ambition-and-order/' },
+];
+const isEngagementActive = engagements.some((item) => item.href === currentPath);
 
 function isActive(href: string): boolean {
   return currentPath === href;
 }
 
-// Language switcher: shown only on the two bilingual routes (Homepage,
-// Contact) and their /et/ counterparts. Current language is non-link.
-const localePairs: Record<string, { en: string; et: string }> = {
-  '/': { en: '/', et: '/et/' },
-  '/et/': { en: '/', et: '/et/' },
-  '/contact/': { en: '/contact/', et: '/et/contact/' },
-  '/et/contact/': { en: '/contact/', et: '/et/contact/' },
-};
-const localePair = localePairs[currentPath];
-const isEstonian = currentPath.startsWith('/et/');
-
-// Contact is the one nav target with an Estonian counterpart, so its
-// href localises on /et/ pages to keep the Estonian journey coherent.
-// The rest of the nav stays English (no Estonian versions exist).
-const contactHref = isEstonian ? '/et/contact/' : '/contact/';
+// The language switch shows on every page that exists in both languages.
+const localePair = findPair(currentPath);
 ---
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__wordmark" href="/">ARGO RANNAMETS</a>
+    <a class="site-header__wordmark" href={t.home}>ARGO RANNAMETS</a>
 
     <button
       class="site-header__toggle"
@@ -58,10 +67,10 @@ const contactHref = isEstonian ? '/et/contact/' : '/contact/';
       <ul class="site-nav__list site-nav__list--desktop">
         <li class="site-nav__item">
           <a
-            href="/about/"
-            class:list={['site-nav__link', isActive('/about/') && 'site-nav__link--active']}
-            aria-current={isActive('/about/') ? 'page' : undefined}
-          >About</a>
+            href={t.about.href}
+            class:list={['site-nav__link', isActive(t.about.href) && 'site-nav__link--active']}
+            aria-current={isActive(t.about.href) ? 'page' : undefined}
+          >{t.about.label}</a>
         </li>
 
         <li class="site-nav__item">
@@ -84,7 +93,7 @@ const contactHref = isEstonian ? '/et/contact/' : '/contact/';
             aria-expanded="false"
             data-dropdown-toggle
           >
-            Other engagements
+            {t.other}
             <span class="site-nav__caret" aria-hidden="true">▾</span>
           </button>
           <ul class="site-nav__sublist" role="menu">
@@ -103,10 +112,10 @@ const contactHref = isEstonian ? '/et/contact/' : '/contact/';
 
         <li class="site-nav__item">
           <a
-            href={contactHref}
-            class:list={['site-nav__link', isActive(contactHref) && 'site-nav__link--active']}
-            aria-current={isActive(contactHref) ? 'page' : undefined}
-          >Contact</a>
+            href={t.contact.href}
+            class:list={['site-nav__link', isActive(t.contact.href) && 'site-nav__link--active']}
+            aria-current={isActive(t.contact.href) ? 'page' : undefined}
+          >{t.contact.label}</a>
         </li>
 
         {localePair && (
@@ -126,13 +135,13 @@ const contactHref = isEstonian ? '/et/contact/' : '/contact/';
       <ul class="site-nav__list site-nav__list--mobile">
         <li class="site-nav__mobile-item">
           <a
-            href="/about/"
-            class:list={['site-nav__mobile-link', isActive('/about/') && 'site-nav__mobile-link--active']}
-            aria-current={isActive('/about/') ? 'page' : undefined}
-          >About</a>
+            href={t.about.href}
+            class:list={['site-nav__mobile-link', isActive(t.about.href) && 'site-nav__mobile-link--active']}
+            aria-current={isActive(t.about.href) ? 'page' : undefined}
+          >{t.about.label}</a>
         </li>
 
-        <li class="site-nav__mobile-heading" aria-hidden="true">Engagements</li>
+        <li class="site-nav__mobile-heading" aria-hidden="true">{t.all}</li>
 
         <li class="site-nav__mobile-item">
           <a
@@ -153,10 +162,10 @@ const contactHref = isEstonian ? '/et/contact/' : '/contact/';
 
         <li class="site-nav__mobile-item">
           <a
-            href={contactHref}
-            class:list={['site-nav__mobile-link', isActive(contactHref) && 'site-nav__mobile-link--active']}
-            aria-current={isActive(contactHref) ? 'page' : undefined}
-          >Contact</a>
+            href={t.contact.href}
+            class:list={['site-nav__mobile-link', isActive(t.contact.href) && 'site-nav__mobile-link--active']}
+            aria-current={isActive(t.contact.href) ? 'page' : undefined}
+          >{t.contact.label}</a>
         </li>
 
         {localePair && (

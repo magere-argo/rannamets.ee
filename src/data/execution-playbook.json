@@ -1,0 +1,91 @@
+{
+  "slug": "execution-playbook",
+  "lang": "en",
+  "title": "A weekly operating rhythm in 4 weeks — Execution Playbook",
+  "description": "Can you name what moved this week or only how busy everyone was? In four weeks your leadership team gets a weekly rhythm and runs it alone.",
+  "nameLine": "<span class=\"accent\">Execution Playbook</span>",
+  "h1": "A weekly operating rhythm, up and running in 4 weeks",
+  "opener": [
+    "At the start of the quarter the priorities were clear. A few weeks in, everyone is working flat out and the priorities are <span class=\"accent\">more or less where they were</span>. There's always something more urgent, so the important work moves to next week when there'll be more time. Then <span class=\"accent\">next week fills up too</span>.",
+    "The strategy is fine and everyone knows what the right things are. There's just never a week with room for them. This quarter is going to <span class=\"accent\">end the way the last one did</span> and the next one is lined up to do the same."
+  ],
+  "lead": "The Execution Playbook makes that room. In <span class=\"accent\">four weeks</span> the team gets a weekly operating rhythm, an early warning when a goal is in trouble and one name next to every priority. After that the advisor leaves and the team runs it alone.",
+  "stays": {
+    "heading": "What's different after four weeks",
+    "paras": [
+      "<strong>The priorities become part of the week.</strong> They're broken into committed goals and aspirational goals and every goal has one person responsible for it. What top management decided is what people work on that week.",
+      "<strong>Bad news comes early.</strong> The weekly check shows whether the quarter is on track while something can still be done about it. The board can spend its time on what comes next.",
+      "<strong>Decisions stop queuing up.</strong> The people responsible for the result decide and the CEO gets time to coach them. The company moves as fast as the people closest to the work.",
+      "<strong>The best people stay.</strong> Intrinsic motivation is high when people see how their work takes the company forward and where they could grow themselves. The rhythm stays as well and it runs with <span class=\"accent\">no dependency</span> on the person who helped to set it up."
+    ]
+  },
+  "pieces": null,
+  "question": {
+    "label": null,
+    "setup": null,
+    "text": "Can you name <span class=\"accent\">what actually moved</span> this week or only how busy everyone was?"
+  },
+  "how": {
+    "heading": "How the four weeks run",
+    "intro": "The Execution Playbook assumes the strategy is already clear. Every week puts one part of the management operating system in place and the team decides on it by Friday.",
+    "steps": [
+      "<strong>The priorities get names and levels.</strong> The team sets goals on two levels. The committed ones have to be met and the aspirational ones stretch the team. Both levels are a must and every goal has one person responsible for it.",
+      "<strong>The week gets a rhythm.</strong> Once a week the team says how confident it is about each goal and you can see the trouble while it can still be fixed.",
+      "<strong>The tools get sorted out.</strong> Each kind of work gets one place where it's discussed and tracked, so people stop searching through inboxes and chat threads.",
+      "<strong>What did your last 1:1 actually change?</strong> After these weeks the 1:1s stop being status updates. The two people talk about how to move the work and what the person needs to get better at it."
+    ],
+    "closing": null,
+    "formatHeading": "What it takes",
+    "headline": null,
+    "format": [
+      "Three sessions a week. The topic opens on Monday, gets worked through midweek and closes on Friday. The advisor is available between sessions, so questions get answered when they come up.",
+      "A look back every two weeks at what worked and what didn't.",
+      "<span class=\"accent\">Half a day a week</span> at most from the leadership team.",
+      "The team runs it independently after week four."
+    ],
+    "endHeading": "What you have at the end",
+    "endText": "You have a weekly rhythm your team runs itself. It was built from the experience of running companies and it goes in within four weeks, fast enough to stick before the everyday work takes over again."
+  },
+  "quote": {
+    "text": "I've asked a lot of leadership teams why the priorities didn't move and the answer is always the same. The everyday work had to come first. Very few of them go back and look at where the hours went. The teams that get better do that every week. <span class=\"accent\">The others run the same week again</span> until the quarter is over.",
+    "by": "Argo Rannamets"
+  },
+  "fit": {
+    "heading": "Who this is for",
+    "paras": [
+      "You already know what the right things are. The strategy is good enough to act on and you could name the few priorities that count. And still the quarter ends with most of them <span class=\"accent\">where they started</span>.",
+      "You may have set up OKRs before and watched them fade. They ran well for a quarter or two and then became optional. By the end the weekly goals were an update people had stopped believing in. The method was probably fine. It just never went deep enough to run without somebody pushing it."
+    ]
+  },
+  "why": {
+    "heading": "Why Argo",
+    "blocks": [
+      {
+        "title": "He keeps it short on purpose",
+        "text": "The program takes half a day a week at most from the leadership team and after four weeks it's over. The everyday work will always feel more urgent than the priorities, so the team learns to look back every week and see where its hours went."
+      },
+      {
+        "title": "He helps you stay certain",
+        "text": "Your team reads you and if you look unsure they will be too. That's hardest in the weeks when the results don't show yet. Argo has been through those weeks with roughly <span class=\"accent\">forty</span> leadership teams and he takes on the doubts with you before they reach the room. Executives come back later to say thank you."
+      },
+      {
+        "title": "He built it while running companies",
+        "text": "Argo has sat on boards and been a part-owner in several companies. The system is his own and comes from that work, so it gets fitted to your company and there's no license to keep paying for. He has put it in place in <span class=\"accent\">dozens of companies</span>. He has been CFO in <span class=\"accent\">three</span> Baltic listed companies and has studied applied psychology for more than <span class=\"accent\">15</span> years, so when a system stalls he can tell whether the trouble is in the strategy or between the people."
+      }
+    ]
+  },
+  "closing": {
+    "line1": "Operator, not observer.",
+    "line2": "Installer, not trainer.",
+    "single": null
+  },
+  "next": {
+    "heading": "Want to talk it through?",
+    "intro": "Let's look at how your week runs now and what the four weeks would change in it.",
+    "button": "Get in touch"
+  },
+  "service": {
+    "name": "Execution Playbook",
+    "serviceType": "operating rhythm and management operating system"
+  }
+}

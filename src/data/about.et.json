@@ -1,0 +1,69 @@
+{
+  "lang": "et",
+  "title": "Argo Rannamets, tegevjuhtide ja omanike nõustaja",
+  "description": "Argo Rannamets on olnud kolme Balti börsiettevõtte CFO ja osalenud 100+ ettevõtte juhtimises. Ta nõustab tegevjuhte ja omanikke.",
+  "label": "Argo Rannametsast",
+  "opener": "Argo on kakskümmend viis aastat <span class=\"accent\">ise teinud neid otsuseid</span>, mille juures ta nüüd nõu annab. Ta on juhtinud organisatsioone kümnest inimesest 2500-ni, nii idufirma asutajana kui ka suurettevõtte juhina.",
+  "spine": "<span class=\"accent\">100+</span> ettevõtet · <span class=\"accent\">8</span> riiki · <span class=\"accent\">kuus</span> rolli",
+  "combination": {
+    "heading": "Juht, kes mõistab nii süsteeme kui ka inimesi",
+    "paras": [
+      "Argo vaatab ettevõtet kui süsteemi, võtab selle osadeks lahti ja paneb paremini kokku tagasi. Tal on magistrikraad juhtimisarvestuses, ta on juhtinud Ragn-Sellsi grupi kvaliteedifunktsiooni kuues riigis ja olnud kolme Balti börsiettevõtte CFO. Lisaks on ta üle viieteistkümne aasta õppinud, kuidas inimesed toimivad, läbinud NLP, coachingu, mentorluse ja Radical Collaborationi koolitused. <span class=\"accent\">Mõlemat leiab ühest nõustajast harva.</span>",
+      "Seepärast on enesekindlus tema jaoks midagi, mida saab mõõta. See tekib siis, kui inimese roll on selge, töövahendid toimivad, ta kuuleb, kuidas tal läheb, ja tal on ruumi tegutseda.",
+      "Samal põhjusel on tema kultuuriraamistikus <span class=\"accent\">45</span> osa ja igal osal üks vastutaja."
+    ]
+  },
+  "roles": {
+    "heading": "Enam kui 100 ettevõtet kuues rollis",
+    "intro": "Päris olukorrad on harva sellised nagu õpikus. Kui oled sama probleemi mitmel kujul näinud, tunned järgmise varem ära. Argo on osalenud enam kui <span class=\"accent\">100</span> ettevõtte juhtimises nendes rollides:",
+    "items": [
+      "<strong>Töötaja.</strong> <span class=\"accent\">Kuusteist</span> aastat Ragn-Sellsi kasvatamist.",
+      "<strong>Juhatuse liige.</strong> Umbes <span class=\"accent\">viisteist</span> ettevõtet, sealhulgas Ragn-Sells AS, Ekspress Grupp ja Enefit Green.",
+      "<strong>Nõukogu liige.</strong> Umbes <span class=\"accent\">kakskümmend</span> ettevõtet, sealhulgas Ekspress Grupi, Enefit Greeni ja Ragn-Sellsi tütarettevõtted, kommunaalsektori ettevõtted ja teised.",
+      "<strong>Konsultant.</strong> <span class=\"accent\">Kuuskümmend kuni seitsekümmend</span> klienti mitmes riigis. Teemad olid controlling, juhtimisarvestus, ärianalüütika ja finantsjuhtimine.",
+      "<strong>Coach ja mentor.</strong> Üle <span class=\"accent\">70</span> juhi üks ühele viieteistkümne aasta jooksul. Kuulub Fontese mentorite kõrgeimasse kategooriasse.",
+      "<strong>Nõustaja.</strong> Umbes <span class=\"accent\">nelikümmend</span> programmi oma ettevõtte Magere OÜ kaudu."
+    ],
+    "outro": "Need kaheksa riiki on Eesti, Läti, Leedu, Soome, Poola, Rootsi, Norra ja Taani. Norra ja Taani tulevad ajast, kui ta kuulus Ragn-Sellsi grupi juhtkonda ja juhtis grupi kvaliteedifunktsiooni."
+  },
+  "done": {
+    "heading": "Mida ta on ise teinud",
+    "paras": [
+      "<strong>Kolme Balti börsiettevõtte CFO.</strong> Argo on olnud CFO Enefit Greenis, Ekspress Grupis ja Saku Õlletehases, kahes esimeses ka juhatuse liige. Enefit Greenis vastutas ta <span class=\"accent\">1 miljardi euro</span> suuruse laenuportfelli eest, mis oli üks Baltikumi suuremaid. Ekspress Grupis juhtis ta üht kiirendiprogrammi korraga <span class=\"accent\">kümnes</span> tütarettevõttes.",
+      "<strong>132 otsust, ükshaaval üle vaadatud.</strong> Argo vaatas kord üle <span class=\"accent\">132</span> juhatuse otsust, mis olid tehtud kuue kuu jooksul. <span class=\"accent\">90 protsendil</span> juhtudest oli juhatuselt ainult nõu küsitud ja juhatus ise ei olnud midagi otsustanud. Ta paneb ettevõtte senise struktuuri proovile, enne kui sellega lepib.",
+      "<strong>Asutaja risk omal nahal.</strong> Ta on KWOTA kaasasutaja. See kliimatehnoloogia idufirma lõi maailma esimese KPMG auditeeritud standardi, millega kontrollida taaskasutatud materjalist tulevat süsinikusäästu. Ettevõte ei jäänud püsima ja ta teeks seda uuesti, kui tingimused oleksid sama paljulubavad kui toona.",
+      "<strong>Teekaart, mida ta on ka õpetanud.</strong> Argo õpetas TalTechi eMBA-s strateegilist juhtimist. Kursuse aluseks oli seesama kuueetapiline teekaart, mida ta kasutab klientidega.",
+      "<strong>Kõige raskemad mentorlusjuhtumid.</strong> Fontes saadab Argole oma kõige raskemad juhtumid. Üks neist oli mentorlussuhe, mis oli juba katkenud. Ta võttis selle üle ja viis lõpuni."
+    ]
+  },
+  "how": {
+    "heading": "Kuidas ta töötab",
+    "blocks": [
+      {
+        "title": "Ta leiab üles need vähesed asjad, mis loevad",
+        "text": "Argo töötab 80/20 reegli järgi, nii et programm võtab juhtkonnalt kõige rohkem <span class=\"accent\">pool päeva nädalas</span>."
+      },
+      {
+        "title": "Ta aitab sul kindlaks jääda",
+        "text": "Igas muutuses on nädalaid, kus tulemusi veel ei paista. Argo võtab kahtlused sinuga ette enne, kui need tiimini jõuavad. Juhid tulevad hiljem tagasi ja tänavad."
+      },
+      {
+        "title": "Ta mõtleb nagu omanik",
+        "text": "Ta on olnud juhatustes ja nõukogudes ning mitme ettevõtte kaasomanik. Ta on väga struktureeritud ja pöörab inimestele sama palju tähelepanu."
+      }
+    ]
+  },
+  "closing": {
+    "line1": "Operator, not observer.",
+    "line2": "Installer, not trainer."
+  },
+  "start": {
+    "heading": "Kust alustada",
+    "paras": [
+      "Viis koostöövormi ulatuvad igakuisest rollist tegevjuhi kõrval kuni täismahus 14-nädalase programmini.",
+      "Ei ole kindel, milline neist sobib? Kirjuta ja räägime selle läbi."
+    ],
+    "button1": "Vaata koostöövõimalusi",
+    "button2": "Võta ühendust"
+  }
+}

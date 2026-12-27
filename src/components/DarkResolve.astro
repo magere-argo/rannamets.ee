@@ -54,8 +54,8 @@ const hasSlot = Astro.slots.has('default');
   .dr {
     background: var(--color-navy);
     color: var(--color-on-dark);
-    /* 64-96 desktop / 48-64 mobile — slightly tighter than DarkPicture */
-    padding-block: clamp(3rem, 6vw + 1rem, 6rem);
+    /* same band height as DarkPicture */
+    padding-block: var(--section-py-picture);
     padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   }
 

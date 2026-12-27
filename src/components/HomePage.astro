@@ -1,0 +1,350 @@
+---
+/* HomePage — shared by / and /et/. Content: src/data/home.<lang>.json */
+import Base from '../layouts/Base.astro';
+import Section from './Section.astro';
+import DarkResolve from './DarkResolve.astro';
+import Card from './Card.astro';
+import EvidenceBand from './EvidenceBand.astro';
+import Button from './Button.astro';
+import { siteSchema } from '../data/schema';
+
+const { page } = Astro.props as { page: any };
+const [install, ...singles] = page.groups;
+const areas = page.areas.split(' · ');
+const contactHref = page.lang === 'et' ? '/et/contact/' : '/contact/';
+---
+
+<Base title={page.title} description={page.description} lang={page.lang} exactTitle={true} schema={siteSchema()}>
+  <section class="practice-question" aria-label={page.name}>
+    <div class="practice-question__inner">
+      <span class="eyebrow-rule practice-question__rule" aria-hidden="true"></span>
+      <p class="practice-question__statement" set:html={page.question} />
+      <div class="practice-id">
+        <h1 class="practice-id__heading">
+          <span class="practice-id__name">{page.name}</span>
+          <span class="practice-id__role">{page.role}</span>
+        </h1>
+        <p class="practice-id__areas">
+          {areas.map((a: string, i: number) => <><span>{a}{i < areas.length - 1 && ' ·'}</span>{' '}</>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Section id="engagements" heading={page.heading}>
+    <p class="lead home-present" set:html={page.present} />
+    <div class="home-groups">
+      <div class="home-group">
+        <header class="home-group__header">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="eyebrow">{install.label}</span>
+        </header>
+        <div class="home-group__cards home-group__cards--triple">
+          {install.cards.map((c: any) => (
+            <Card title="" href={c.href} surface="stone" cta={page.more}>
+              <p class="home-card__question" set:html={c.question} />
+              <h3 class="home-card__name" set:html={c.name} />
+              <p class="home-card__descriptor" set:html={c.descriptor} />
+              <p class="home-card__description" set:html={c.description} />
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      <div class="home-group-pair">
+        {singles.map((g: any) => (
+          <div class="home-group">
+            <header class="home-group__header">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span class="eyebrow">{g.label}</span>
+            </header>
+            <div class="home-group__cards home-group__cards--single">
+              {g.cards.map((c: any) => (
+                <Card title="" href={c.href} surface="stone" cta={page.more}>
+                  <p class="home-card__question" set:html={c.question} />
+                  <h3 class="home-card__name" set:html={c.name} />
+                  <p class="home-card__descriptor" set:html={c.descriptor} />
+                  <p class="home-card__description" set:html={c.description} />
+                </Card>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <EvidenceBand page="home" />
+
+  <DarkResolve line1={page.closing.line1} line2={page.closing.line2} />
+
+  <Section>
+    <p class="home-cta__lead" set:html={page.next.text} />
+    <div class="home-cta__actions">
+      <Button href="#engagements" arrow={true}>{page.next.button1}</Button>
+      <Button href={contactHref} variant="secondary" arrow={true}>{page.next.button2}</Button>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  /* Smooth scroll for the in-page anchor on this page (page-scoped:
+     the CSS bundle only loads on the homepage, so other pages aren't
+     affected). */
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     Section 1 — Compact navy band
+     ────────────────────────────────────────────────────────────── */
+  .practice-question {
+    background: var(--color-navy);
+    color: var(--color-on-dark);
+    padding-block: clamp(3rem, 4vw + 1rem, 4rem); /* 48-64px */
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .practice-question__inner {
+    width: 100%;
+    max-width: var(--container-display); /* 900px */
+    margin: 0 auto;
+    /* Left-aligned content (rule and question) — matches every other
+       dark band on the site. The inner container stays centered on
+       the page; only the content inside it left-aligns. */
+  }
+
+  .practice-question__rule {
+    margin-bottom: var(--space-6);
+  }
+
+  .practice-question__statement {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);          /* 26-40px clamp → matches brief 32-40 desktop / 26-30 mobile */
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-semibold);
+    color: var(--color-on-dark);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  /* Name, title and areas under the question */
+  .practice-id {
+    margin-top: var(--space-12);
+    font-family: var(--font-heading);
+    color: var(--color-on-dark);
+  }
+  .practice-id__heading {
+    margin: 0;
+    font-weight: var(--weight-regular);
+    color: var(--color-on-dark);
+  }
+  .practice-id__name {
+    display: block;
+    font-size: var(--text-body);
+    line-height: var(--lh-h3);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    margin-bottom: var(--space-2);
+  }
+  .practice-id__role {
+    display: block;
+    font-size: var(--text-h3);
+    line-height: var(--lh-h3);
+    font-weight: var(--weight-medium);
+  }
+  .practice-id__areas {
+    margin: var(--space-2) 0 0 0;
+    font-size: var(--text-body);
+    line-height: var(--lh-body-sm);
+    color: var(--color-on-dark-muted);
+    text-wrap: balance;
+  }
+
+  .practice-id__areas span { white-space: nowrap; }
+
+  .home-present { margin: 0 0 var(--space-8) 0; max-width: 60rem; }
+
+  /* ──────────────────────────────────────────────────────────────
+     Section 2 — Engagement groups
+     ────────────────────────────────────────────────────────────── */
+  .home-groups {
+    display: grid;
+    grid-auto-rows: 1fr; /* batch 6 fix: top-row group and the pair resolve to one equal height (the taller = the top row), so all five cards match */
+    gap: var(--space-8); /* 32px between groups — tightened from 64px so the next group's verb-heading appears immediately below the previous group's cards (drop-out protection) */
+  }
+
+  .home-group__header {
+    display: block;
+    margin-bottom: var(--space-6); /* 24px from verb-heading to cards */
+  }
+
+  .home-group__header .eyebrow-rule {
+    margin-bottom: var(--space-2);
+  }
+
+  .home-group__cards {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .home-group__cards--triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Single-card groups (Find / Hold) sit in the same 3-column grid
+     so the card lands at standard width (left column), not stretched. */
+  .home-group__cards--single {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-group__cards--single > :global(*) {
+    grid-column: 1 / 2;
+  }
+
+  /* Groups 2 & 3 share one centered row on desktop (3 + 2 layout).
+     Two columns at the same 1/3 width as the top row, centered as a pair.
+     Fixed-width auto-columns leave free space so justify-content: center
+     actually centers them (1fr tracks would fill the row and defeat it). */
+  .home-group-pair {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--space-6)) / 3);
+    column-gap: var(--space-6);
+    justify-content: center;
+  }
+
+  .home-group-pair .home-group__cards--single {
+    grid-template-columns: 1fr;
+  }
+
+  .home-group-pair .home-group__cards--single > :global(*) {
+    grid-column: auto;
+  }
+
+  /* The pair is stretched (as a grid item of .home-groups) to the top row's
+     height; make its cards fill that height so they match the top-row cards. */
+  .home-group-pair .home-group {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .home-group-pair .home-group__cards {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-group-pair .home-group__cards--single > :global(.card) {
+    flex: 1 1 auto;
+  }
+
+  @media (max-width: 768px) {
+    /* Restore the original stacked structure so mobile is unchanged: the
+       desktop equal-height grid and pair-fill rules are all reverted here. */
+    .home-groups {
+      display: flex;
+      flex-direction: column;
+    }
+    .home-group__cards--triple,
+    .home-group__cards--single {
+      grid-template-columns: 1fr;
+    }
+    .home-group__cards--single > :global(*) {
+      grid-column: 1;
+    }
+    .home-group-pair {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .home-group-pair .home-group {
+      display: block;
+      height: auto;
+    }
+    .home-group-pair .home-group__cards {
+      display: grid;
+      flex: none;
+    }
+    .home-group-pair .home-group__cards--single > :global(.card) {
+      flex: none;
+    }
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     Card content overrides
+     The brief uses the Card slot exclusively; the Card's title prop
+     is passed empty and the title element hidden so the slot
+     controls visual order (question → name → descriptor → description
+     → CTA). Page-scoped CSS — only loads on the homepage.
+     ────────────────────────────────────────────────────────────── */
+  :global(.card__title) {
+    display: none;
+  }
+
+  .home-card__question {
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 0.7vw + 1.15rem, 1.75rem); /* 22-28px — one step above name (h3 20-26) */
+    line-height: var(--lh-h3);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-semibold);
+    color: var(--color-slate-900);
+    margin: 0 0 var(--space-3) 0; /* 12px above the rule (was 16) */
+    text-wrap: balance;
+  }
+
+  /* Copper rule between recognition question and offering identity.
+     Height-neutral: the height added here (3px rule + 24px gaps) is
+     reclaimed by tightening name→descriptor (8→4) and descriptor→
+     description (16→8). Net card footprint within ~1px of prior. */
+  .home-card__name::before {
+    content: "";
+    display: block;
+    width: 2.75rem;             /* 44px — matches eyebrow-rule primitive */
+    height: var(--rule-thick);  /* 3px */
+    background: var(--color-copper);
+    margin-bottom: var(--space-3); /* 12px below the rule */
+  }
+
+  .home-card__name {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3); /* 20-26px — H3-scale per brief */
+    line-height: var(--lh-h3);
+    font-weight: var(--weight-bold);
+    color: var(--color-slate-900);
+    margin: 0 0 var(--space-1) 0; /* 4px to descriptor (tight — name + descriptor read as one identity unit; was 8px) */
+  }
+
+  .home-card__descriptor {
+    font-family: var(--font-body);
+    font-size: var(--text-body-sm);
+    line-height: var(--lh-body-sm);
+    font-style: italic;
+    color: var(--color-slate-400);
+    margin: 0 0 var(--space-2) 0; /* 8px to description (was 16) — balances reclaimed height */
+  }
+
+  .home-card__description {
+    /* inherits Card body styling: --text-body, --lh-body, slate-600 */
+    margin: 0;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     Section 5 — CTA framing + actions
+     ────────────────────────────────────────────────────────────── */
+  .home-cta__lead {
+    font-size: var(--text-lead);  /* 19-24px, matches lead-paragraph scale on other pages */
+    line-height: var(--lh-lead);
+    font-weight: var(--weight-regular);
+    color: var(--color-slate-900); /* slightly more emphatic than slate-600 since this is the framing */
+    max-width: var(--container-lead);
+    margin: 0;
+  }
+
+  .home-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+</style>

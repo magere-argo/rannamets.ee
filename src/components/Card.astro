@@ -13,9 +13,10 @@ interface Props {
   href?: string;
   eyebrow?: string;
   surface?: Surface;
+  cta?: string;
 }
 
-const { title, href, eyebrow, surface = 'stone' } = Astro.props;
+const { title, href, eyebrow, surface = 'stone', cta = 'Read more' } = Astro.props;
 const Wrapper = href ? 'a' : 'article';
 ---
 
@@ -26,7 +27,7 @@ const Wrapper = href ? 'a' : 'article';
   {eyebrow && <span class="card__eyebrow">{eyebrow}</span>}
   <h3 class="card__title">{title}</h3>
   <div class="card__body"><slot /></div>
-  {href && <span class="card__cta" aria-hidden="true">Read more →</span>}
+  {href && <span class="card__cta" aria-hidden="true">{cta} →</span>}
 </Wrapper>
 
 <style>

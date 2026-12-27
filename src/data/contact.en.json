@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "title": "Contact — Argo Rannamets, Senior Advisor to CEOs and Owners",
+  "description": "Write to or call Argo Rannamets about your company. E-mail argo@rannamets.ee, phone +372 511 0241.",
+  "label": "Want to talk it through?",
+  "text": "Write a few words about your company and where it is now. Let's see whether one of the five engagements fits or something else would help more.",
+  "email": "Or write directly:",
+  "phone": "Or call:",
+  "labels": [
+    "Name",
+    "Email",
+    "Message",
+    "Send"
+  ],
+  "notice": "Form submissions are handled by Formspree. See the Privacy Policy for details."
+}

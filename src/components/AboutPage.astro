@@ -1,0 +1,159 @@
+---
+/* AboutPage — shared by /about/ and /et/argost/. Content: src/data/about.<lang>.json */
+import Base from '../layouts/Base.astro';
+import Section from './Section.astro';
+import DarkOpener from './DarkOpener.astro';
+import DarkResolve from './DarkResolve.astro';
+import ThreeColumn from './ThreeColumn.astro';
+import EvidenceBand from './EvidenceBand.astro';
+import Button from './Button.astro';
+import { siteSchema } from '../data/schema';
+
+const { page } = Astro.props as { page: any };
+const et = page.lang === 'et';
+---
+
+<Base title={page.title} description={page.description} lang={page.lang} exactTitle={true} schema={siteSchema()}>
+  <DarkOpener>
+    <h1 class="eyebrow hero-label">{page.label}</h1>
+    <div class="hero-prose" set:html={page.opener} />
+    <p class="hero-spine" set:html={page.spine} />
+  </DarkOpener>
+
+  <Section heading={page.combination.heading}>
+    <div class="prose">
+      {page.combination.paras.map((p: string) => <p set:html={p} />)}
+    </div>
+  </Section>
+
+  <Section heading={page.roles.heading}>
+    <div class="prose"><p set:html={page.roles.intro} /></div>
+    <ul class="role-list">
+      {page.roles.items.map((r: string) => <li class="role-list__item" set:html={r} />)}
+    </ul>
+    <div class="prose"><p set:html={page.roles.outro} /></div>
+  </Section>
+
+  <Section heading={page.done.heading}>
+    <div class="prose">
+      {page.done.paras.map((p: string) => <p set:html={p} />)}
+    </div>
+  </Section>
+
+  <Section variant="stone" heading={page.how.heading}>
+    <ThreeColumn>
+      {page.how.blocks.map((b: any) => (
+        <div class="three-col__item">
+          <h3 set:html={b.title} />
+          <p set:html={b.text} />
+        </div>
+      ))}
+    </ThreeColumn>
+  </Section>
+
+  <EvidenceBand page="about" />
+
+  <DarkResolve line1={page.closing.line1} line2={page.closing.line2} />
+
+  <Section heading={page.start.heading}>
+    <div class="prose">
+      {page.start.paras.map((p: string) => <p set:html={p} />)}
+    </div>
+    <div class="cta-actions">
+      <Button href={et ? '/et/#engagements' : '/#engagements'} arrow={true}>{page.start.button1}</Button>
+      <Button href={et ? '/et/contact/' : '/contact/'} variant="secondary" arrow={true}>{page.start.button2}</Button>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  /* Page heading, shown as the copper label of the opening band */
+  :global(.do__body .hero-label) {
+    color: var(--color-copper);
+    margin: 0 0 var(--space-6) 0;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     Hero prose (Section 1) — About-specific.
+     Rendered as a <div> (not <p>) so the DarkOpener's
+     .do__body :global(p:first-child) opener-lead rule (display
+     scale, weight 600) does NOT match. Styled here at body scale —
+     same scale as opener-body paragraphs on other DarkOpeners.
+     ────────────────────────────────────────────────────────────── */
+  :global(.do__body .hero-prose) {
+    font-family: var(--font-heading);
+    font-size: var(--text-opener-body); /* 20-28px body scale */
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-regular);
+    color: var(--color-on-dark);
+    margin: 0 0 var(--space-8) 0; /* 32px to spine */
+    text-wrap: balance;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     Hero credential spine (Section 1) — About-specific.
+     Sits below the prose inside the DarkOpener navy band, smaller
+     than the body lines. Higher specificity than DarkOpener's
+     .do__body :global(p) so the size override wins. Copper numerals
+     already colored by DarkOpener's .do__body :global(.accent) rule.
+     ────────────────────────────────────────────────────────────── */
+  :global(.do__body .hero-spine) {
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 0.4vw + 0.85rem, 1.125rem); /* 16-18px */
+    font-weight: var(--weight-medium);
+    line-height: var(--lh-body);
+    letter-spacing: var(--tracking-normal);
+    color: var(--color-on-dark-muted);
+    margin-top: var(--space-8); /* set apart from the body line */
+    text-wrap: balance;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     Six-roles list (Section 3) — copper-bullet markers, bold role
+     labels. Same bullet treatment as the offering-page Format lists.
+     ────────────────────────────────────────────────────────────── */
+  .role-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-8) 0;
+  }
+
+  .role-list__item {
+    position: relative;
+    padding-left: var(--space-6);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-slate-600);
+  }
+
+  .role-list__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .role-list__item :global(strong) {
+    font-weight: var(--weight-semibold);
+    color: var(--color-slate-900);
+  }
+
+  .role-list__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    background: var(--color-copper);
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     CTA action row (Section 8) — two buttons, About routes two ways.
+     ────────────────────────────────────────────────────────────── */
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+</style>
