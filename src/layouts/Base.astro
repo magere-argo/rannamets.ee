@@ -82,12 +82,15 @@ const isStaging = Boolean(process.env.CF_PAGES);
     <!-- Sitemap -->
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Cloudflare Web Analytics -->
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "4d8c487947424b40a9217a0d12f91831"}'
-    ></script>
+    <!-- Cloudflare Web Analytics, on the live site only -->
+    {!isStaging && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "4d8c487947424b40a9217a0d12f91831"}'
+      ></script>
+    )}
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

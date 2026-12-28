@@ -82,9 +82,9 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ----------------------------------------------------------------
  * Inline copper emphasis — brief §2.4
- * The punctuation color, applied to one word at a time and to
- * every number in copy. Max 1-3 per section. Color only — no weight
- * change, no underline.
+ * CVI section 3: emphasis words in headlines and key statistics.
+ * In running text only a proof number, one per paragraph.
+ * Color only — no weight change, no underline.
  * ---------------------------------------------------------------- */
 .accent {
   color: var(--color-copper);
