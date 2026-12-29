@@ -18,7 +18,7 @@
   --color-stone:      #F2F4F7;
 
   /* Text-system neutrals — brief §2.3 */
-  --color-slate-900:  #1A1D23;  /* headings on light, interchangeable with navy */
+  --color-slate-900:  #1A1D23;  /* emphasis in body text; headings on light are navy (CVI section 4) */
   --color-slate-600:  #4A5568;  /* body text on light */
   --color-slate-400:  #718096;  /* captions, metadata, footer */
   --color-slate-200:  #E2E8F0;  /* hairline borders */
@@ -41,8 +41,9 @@
    * TYPOGRAPHY — brief §2.2
    * Inter Variable carries 400/500/600/700.
    * ============================================================ */
-  --font-heading: "Trebuchet MS", "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
-  --font-body:    "Calibri", "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  /* CVI section 4: Inter everywhere. Trebuchet MS and Calibri are for PowerPoint only. */
+  --font-heading: "Inter Variable", "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-body:    "Inter Variable", "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 
   --weight-regular:  400;
   --weight-medium:   500;
@@ -56,7 +57,7 @@
   --text-h2:      clamp(1.625rem, 1.5vw  + 1.3rem,  2.5rem);   /* 26 → 40 px */
   --text-h3:      clamp(1.25rem,  0.7vw  + 1.1rem,  1.625rem); /* 20 → 26 px */
   --text-lead:    clamp(1.1875rem,0.55vw + 1.05rem, 1.5rem);   /* 19 → 24 px */
-  --text-body:    clamp(1.0625rem,0.25vw + 1rem,    1.1875rem);/* 17 → 19 px */
+  --text-body:    1.0625rem; /* 17 px: Inter runs wider than Calibri did */
   --text-body-sm: clamp(0.9375rem,0.1vw  + 0.92rem, 1rem);     /* 15 → 16 px */
   --text-eyebrow: 0.75rem;   /* 12px — overridden to 11px on mobile below */
   --text-meta:    0.875rem;  /* 14px — overridden to 13px on mobile below */
