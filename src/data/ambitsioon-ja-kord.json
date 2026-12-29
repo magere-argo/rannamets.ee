@@ -14,7 +14,7 @@
     "heading": "Mis ettevõttes muutub",
     "paras": [
       "<strong>Ettevõtte iga osa eest vastutab üks inimene.</strong> Ka kultuuri igal osal on omanik. Igal rollil on profiil, nii et inimesed teavad, mida neilt oodatakse ja mille kallal edasi töötada.",
-      "<strong>Enamik otsuseid ei jõua enam tegevjuhi lauale.</strong> Inimesed alustavad asju küsimata. Vähesed ja kõige olulisemad projektid saavad rahastuse ja töötajate tähelepanu ning tegevjuhil on aega juhendada.",
+      "<strong>Igapäevased otsused sünnivad ilma tegevjuhita.</strong> Inimesed alustavad asju küsimata. Vähesed ja kõige olulisemad projektid saavad rahastuse ja töötajate tähelepanu ning tegevjuhil on aega juhendada.",
       "<strong>Tiimid seavad eesmärgid kõrgemale, kui tegevjuht oleks julgenud küsida.</strong> Nad teavad ka, kuidas neid mõõta. Ja tegevjuhi kõrval on alati keegi väljastpoolt ettevõtet, kes küsib, kas latt on piisavalt kõrgel."
     ]
   },
@@ -43,7 +43,7 @@
       {
         "title": "Otsustamise põhimõtted",
         "question": "Kui palju sel aastal juhatuseni jõudnud otsustest oleks saanud teha ühe astme võrra allpool? Kui inimesed tulevad tippjuhtkonda kooskõlastust küsima, siis millist väärtust see kooskõlastus lisab?",
-        "result": "Enamik otsuseid ei jõua enam tegevjuhi lauale. Need, mis endiselt jõuavad, on kõige olulisemad."
+        "result": "Tegevjuhi lauale jõuavad ainult kõige olulisemad otsused."
       },
       {
         "title": "Detsentraliseerimine ja vabadus",
@@ -61,7 +61,7 @@
         "result": "Tiimid seavad eesmärgid kõrgemale, kui tegevjuht oleks julgenud küsida, ja teavad, kuidas neid mõõta."
       }
     ],
-    "closing": "Enamik tegevjuhte tunneb ära rohkem kui ühe. Alustame sellest, kus kõige rohkem valutab ja ülejäänud sealt edasi. Üks tükk kuus."
+    "closing": "Kui tunned ära rohkem kui ühe, alustame sellest, kus kõige rohkem valutab ja ülejäänud sealt edasi. Üks tükk kuus."
   },
   "question": {
     "label": "Argo järjepidev küsimus",
@@ -110,7 +110,7 @@
       },
       {
         "title": "Numbrid ja inimesed",
-        "text": "Kui laual on raske otsus, lähtub enamik nõukogu liikmeid kas numbritest või inimestest. Argo vaatab mõlemat. Ta on olnud <span class=\"accent\">kolme</span> Balti börsiettevõtte CFO ja õppinud üle 15 aasta rakenduspsühholoogiat. Kui ta räägib kultuurist kui süsteemist, võtavad seda tõsiselt nii CFO kui ka nõukogu esimees."
+        "text": "Kui laual on raske otsus, lähtub nõukogu liige tavaliselt kas numbritest või inimestest. Argo vaatab mõlemat. Ta on olnud <span class=\"accent\">kolme</span> Balti börsiettevõtte CFO ja õppinud üle 15 aasta rakenduspsühholoogiat. Kui ta räägib kultuurist kui süsteemist, võtavad seda tõsiselt nii CFO kui ka nõukogu esimees."
       },
       {
         "title": "Ta töötab tegevjuhi heaks",
