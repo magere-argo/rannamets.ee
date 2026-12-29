@@ -1,4 +1,5 @@
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter/wght-italic.css';
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -20,12 +21,12 @@ body {
 
 /* ----------------------------------------------------------------
  * Headings — sizes and weights per brief §2.2.
- * Color defaults to navy/slate-900 (interchangeable on light).
+ * Color on light is navy (CVI section 4).
  * Headings on dark backgrounds get --color-on-dark via component CSS.
  * ---------------------------------------------------------------- */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: var(--color-slate-900);
+  color: var(--color-navy);
   margin: 0 0 var(--space-4) 0;
   letter-spacing: var(--tracking-tight);
   font-weight: var(--weight-semibold);
